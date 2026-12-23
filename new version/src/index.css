@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("./assets/Barlow-Medium.ttf"); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url("./assets/Barlow-SemiBold.ttf"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: italic; src: url("./assets/BarlowCondensed-BoldItalic.ttf"); }
+@theme {
+  --color-ink: #0b101c;
+  --color-line: #2a3650;
+  --color-soft: #c0c8d8;
+  --color-red: #d0283c;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-head: "Barlow Condensed", system-ui, sans-serif;
+}
+body { background: var(--color-ink); color: #f4f6fa; font-family: var(--font-sans); font-weight: 500; }
+h1, h2 { font-family: var(--font-head); font-style: italic; font-weight: 700; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.cut { clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); }

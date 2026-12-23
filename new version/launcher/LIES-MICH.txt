@@ -1,0 +1,39 @@
+KANAME STRIKE 8 - Minecraft 1.8.9          (English below)
+
+1. ZIP entpacken: Rechtsklick, "Alle extrahieren".
+2. START-HIER.bat doppelklicken.
+3. "Installieren" klicken (nur beim ersten Mal), anmelden, "Spielen".
+Sprache: oben rechts im Launcher DE oder EN.
+
+IM SPIEL: RECHTE UMSCHALTTASTE öffnet das Kaname-Menü (oder K).
+- Mods:      Anzeigen einstellen und verschieben. Unter Extras: Motion Blur mit
+             Profilen, eigener Nametag bei F5, Client-Zeichen, No Hurt Cam,
+             Dynamic FOV aus, Kein Regen, Zoom (Taste C)
+- Cosmetics: Capes, Wings, Augen, Hüte, Auren. F5 zeigt dich von außen.
+- Design:    Farben und Sprache
+
+DAS ZEICHEN NEBEN DEM NAMEN: ein Kreis mit Krone. So siehst du, wer gerade
+mit Kaname Strike spielt. Rot = Owner, Gold = Premium, Weiß = Player.
+
+MEHR FPS: Einstellungen > FPS-Profil, und unter Mods OptiFine holen.
+Auf langsamen PCs das Profil "Schwacher PC" nehmen und Motion Blur aus lassen.
+
+GLOBAL CHAT: Alle können mitlesen. Schreib dort nie Passwörter hinein.
+Offline geht, sobald auf dem PC einmal ein Konto mit Minecraft: Java Edition
+angemeldet war.
+
+----------------------------------------------------------------------------
+ENGLISH
+1. Extract the ZIP: right-click, "Extract All".
+2. Double-click START-HIER.bat.
+3. Click "Install" (first time only), sign in, then "Play".
+Language: DE or EN at the top right of the launcher.
+
+IN GAME: RIGHT SHIFT opens the Kaname menu (or K). There you find mods, motion
+blur presets, your own nametag for F5, capes, wings, eyes, hats and auras.
+The circle with a crown next to a name shows who plays with Kaname Strike:
+red = owner, gold = premium, white = player.
+More FPS: Settings > FPS profile, and get OptiFine under Mods.
+Everyone can read the Global Chat, so never post passwords there.
+
+Font: Barlow (SIL Open Font License, see renderer/fonts/OFL.txt)

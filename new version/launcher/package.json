@@ -1,0 +1,8 @@
+{
+  "name": "kaname-strike",
+  "productName": "Kaname Strike",
+  "version": "8.0.0",
+  "description": "Minecraft 1.8.9 PvP Launcher",
+  "main": "main.js",
+  "private": true
+}

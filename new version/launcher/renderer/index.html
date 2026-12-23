@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Kaname Strike</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="moon" data-tab="home">
+  <div id="art" aria-hidden="true"><div></div><div></div></div>
+  <div id="veil" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <header>
+    <nav>
+      <button data-go="home">Start</button>
+      <button data-go="mods">Mods</button>
+      <button data-go="online">Online<span id="unread" hidden></span></button>
+      <button data-go="design">Design</button>
+      <button data-go="settings">Einstellungen</button>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button data-lang="de">DE</button><button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1><span>KANAME</span><span>STRIKE</span></h1>
+      <p id="lead"></p>
+      <div class="launch">
+        <button id="main" class="cut primary" disabled><span>Bitte warten</span></button>
+        <button id="account" class="account" data-go="login">
+          <canvas id="head" width="8" height="8"></canvas>
+          <span><b id="acc-name"></b><small id="acc-kind"></small></span>
+        </button>
+      </div>
+      <div id="progress" hidden><div class="track"><i></i></div><span></span></div>
+      <p class="message" role="status"></p>
+    </section>
+
+    <section id="login">
+      <h2>Konto</h2>
+      <div class="login-grid">
+        <div>
+          <h3>Microsoft</h3>
+          <p>Für Server und deinen eigenen Skin. Mojang-Konten laufen heute auch über Microsoft. Dein Passwort gibst du nur auf der Microsoft-Seite ein.</p>
+          <p id="ms-name" class="strong" hidden></p>
+          <div class="buttons">
+            <button id="ms-login" class="cut primary"><span>Mit Microsoft anmelden</span></button>
+            <button id="ms-logout" class="plain" hidden>Abmelden</button>
+          </div>
+        </div>
+        <form id="offline-form">
+          <h3>Offline</h3>
+          <p id="offline-text"></p>
+          <label for="offline-name">Spielername</label>
+          <input id="offline-name" maxlength="16" autocomplete="off" spellcheck="false">
+          <div class="buttons"><button id="offline-go" class="cut"><span>Offline spielen</span></button></div>
+        </form>
+      </div>
+      <p class="message" role="status"></p>
+    </section>
+
+    <section id="mods">
+      <h2>Mods</h2>
+      <p>Diese Mods werden beim Start geladen. FPS, Keystrokes, Capes und Wings stellst du im Spiel mit der rechten Umschalttaste ein.</p>
+      <div class="optifine">
+        <div><h3>OptiFine</h3><p id="optifine-text"></p></div>
+        <button id="optifine" class="cut primary"><span>OptiFine holen</span></button>
+      </div>
+      <div id="modlist"></div>
+      <h3>Eigene Mods</h3>
+      <p>Nur Mods für Forge 1.8.9. Prüfe vorher, was dein Server erlaubt.</p>
+      <ul id="custom"></ul>
+      <button id="add" class="cut"><span>Mod-Datei hinzufügen</span></button>
+      <p class="message" role="status"></p>
+    </section>
+
+    <section id="online">
+      <div class="online-head">
+        <div>
+          <h2>Online</h2>
+          <p class="owner-line"><span class="badge owner"></span>Owner <b id="owner-name"></b></p>
+        </div>
+        <button id="to-owner" class="cut"><span>Owner-Anmeldung</span></button>
+      </div>
+      <div class="online-grid">
+        <div class="chat">
+          <h3>Global Chat</h3>
+          <ol id="chat" aria-live="polite"></ol>
+          <form id="chat-form">
+            <input id="chat-text" maxlength="200" autocomplete="off" placeholder="Nachricht an alle" aria-label="Nachricht an alle">
+            <button id="chat-send" class="cut primary"><span>Senden</span></button>
+          </form>
+          <p class="message" role="status"></p>
+        </div>
+        <aside>
+          <h3 id="online-count"></h3>
+          <ul id="people"></ul>
+          <label class="row"><span><b>Für andere sichtbar</b></span><input id="visible" type="checkbox" class="switch"></label>
+        </aside>
+      </div>
+    </section>
+
+    <section id="owner">
+      <button id="owner-back" class="plain back">Zurück zu Online</button>
+      <h2>Owner-Bereich</h2>
+
+      <form id="register-form" class="login">
+        <p>Einmalig einrichten: Gib deinen Owner-Code ein und wähle deinen Benutzernamen und ein eigenes Passwort. Danach reichen Name und Passwort.</p>
+        <label for="reg-code">Owner-Code</label><input id="reg-code" autocomplete="off" spellcheck="false" placeholder="KSO-...">
+        <label for="reg-user">Benutzername</label><input id="reg-user" maxlength="24" autocomplete="off" spellcheck="false">
+        <label for="reg-pass">Passwort (mindestens 8 Zeichen)</label><input id="reg-pass" type="password" autocomplete="new-password">
+        <label for="reg-pass2">Passwort wiederholen</label><input id="reg-pass2" type="password" autocomplete="new-password">
+        <label class="keep"><input id="reg-keep" type="checkbox" checked> Auf diesem PC angemeldet bleiben</label>
+        <div class="buttons"><button class="cut primary"><span>Owner einrichten</span></button><button type="button" id="has-login" class="plain">Ich habe schon ein Passwort</button></div>
+      </form>
+
+      <form id="login-form" class="login">
+        <p>Dieser Bereich ist nur für den Owner.</p>
+        <label for="log-user">Benutzername</label><input id="log-user" maxlength="24" autocomplete="off" spellcheck="false">
+        <label for="log-pass">Passwort</label><input id="log-pass" type="password" autocomplete="current-password">
+        <label class="keep"><input id="log-keep" type="checkbox" checked> Auf diesem PC angemeldet bleiben</label>
+        <div class="buttons"><button class="cut primary"><span>Anmelden</span></button><button type="button" id="use-code" class="plain">Mit Owner-Code neu einrichten</button></div>
+      </form>
+
+      <div id="manage">
+        <form id="add-form">
+          <input id="add-name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Spielername" aria-label="Spielername">
+          <button class="cut primary"><span>Hinzufügen</span></button>
+          <button type="button" id="owner-logout" class="plain">Abmelden</button>
+        </form>
+        <div class="manage-grid">
+          <ul id="players"></ul>
+          <div id="player"></div>
+        </div>
+      </div>
+      <p class="message" role="status"></p>
+    </section>
+
+    <section id="design">
+      <h2>Design</h2>
+      <p>Gilt für den Launcher und die Menüs in Minecraft.</p>
+      <div id="themes"></div>
+      <p>Im Spiel öffnet die rechte Umschalttaste das Kaname-Menü. Dort stellst du jede Anzeige einzeln ein und suchst dir Capes und Wings aus.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Einstellungen</h2>
+      <h3>FPS-Profil</h3>
+      <div id="profiles" role="radiogroup" aria-label="FPS-Profil"></div>
+      <p id="profile-note"></p>
+      <h3>Leistung</h3>
+      <label class="row"><span><b>Arbeitsspeicher</b><small>3 GB reichen für 1.8.9 meistens aus. Mehr bringt selten mehr FPS.</small></span>
+        <span class="range"><input id="ram" type="range" min="2" max="8"><output id="ramout"></output></span></label>
+      <label class="row"><span><b>Fullbright</b><small>Volle Helligkeit, auch nachts und in Höhlen.</small></span>
+        <input id="fullbright" type="checkbox" class="switch"></label>
+      <h3>Hilfe</h3>
+      <div class="buttons">
+        <button id="shortcut" class="cut"><span>Desktop-Verknüpfung</span></button>
+        <button id="folder" class="cut"><span>Spielordner</span></button>
+        <button id="log" class="cut"><span>Launcher-Log</span></button>
+        <button id="gamelog" class="cut"><span>Spiel-Log</span></button>
+      </div>
+      <p class="message" role="status"></p>
+    </section>
+  </main>
+  <script src="themes.js"></script>
+  <script src="cosmetics.js"></script>
+  <script src="lang.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
